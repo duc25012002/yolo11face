@@ -3,10 +3,12 @@ FROM python:3.10-slim
 # Set working directory
 WORKDIR /code
 
-# Install system dependencies (curl for health check, git if needed)
+# Install system dependencies
 RUN apt-get update && apt-get install -y \
     build-essential \
     curl \
+    libgl1 \
+    libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements and install
