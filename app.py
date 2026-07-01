@@ -188,8 +188,8 @@ def render_metric_card(title, value, gradient, border_color):
     </div>
     """
 
-# Ensure temporary directories exist
-TEMP_DIR = os.path.join(tempfile.gettempdir(), "yolo11_store")
+# Ensure temporary directories exist locally in the project folder to avoid container permission issues
+TEMP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "temp_uploads")
 os.makedirs(TEMP_DIR, exist_ok=True)
 
 # Initialize Session States
