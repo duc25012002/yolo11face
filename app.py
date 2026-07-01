@@ -2,8 +2,11 @@ import os
 if os.name == 'nt':
     try:
         import ctypes
-        # Mask floating-point exceptions to avoid OverflowError on Windows
-        ctypes.cdll.msvcrt._control87(0x0008001f, 0x0008001f)
+        # Mask floating-point exceptions to avoid OverflowError on Windows (SSE2 & x87)
+        try:
+            ctypes.cdll.msvcrt._controlfp(0x0008001f, 0x0008001f)
+        except Exception:
+            ctypes.cdll.msvcrt._control87(0x0008001f, 0x0008001f)
     except Exception:
         pass
 
