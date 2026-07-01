@@ -1,9 +1,17 @@
+import os
+if os.name == 'nt':
+    try:
+        import ctypes
+        # Mask floating-point exceptions to avoid OverflowError on Windows
+        ctypes.cdll.msvcrt._control87(0x0008001f, 0x0008001f)
+    except Exception:
+        pass
+
 import numpy as np
 import streamlit as st
 import cv2
 import tempfile
 import time
-import os
 import urllib.request
 import pandas as pd
 import plotly.express as px
