@@ -1,3 +1,4 @@
+import numpy as np
 import streamlit as st
 import cv2
 import tempfile
@@ -5,7 +6,6 @@ import time
 import os
 import urllib.request
 import pandas as pd
-import numpy as np
 import plotly.express as px
 from PIL import Image
 from detector import StoreTracker
