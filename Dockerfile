@@ -25,5 +25,5 @@ RUN chmod -R 777 /code
 # Expose Streamlit port
 EXPOSE 7860
 
-# Run Streamlit
-CMD ["streamlit", "run", "app.py", "--server.port", "7860", "--server.address", "0.0.0.0"]
+# Run Streamlit with CORS and XSRF disabled to support Hugging Face Space file uploads inside iframe
+CMD ["streamlit", "run", "app.py", "--server.port", "7860", "--server.address", "0.0.0.0", "--server.enableCORS", "false", "--server.enableXsrfProtection", "false"]
